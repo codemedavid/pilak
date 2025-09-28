@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '../lib/supabase';
-import { SiteSettings, SiteSetting } from '../types';
+import { SiteSettings } from '../types';
 
 export const useSiteSettings = () => {
   const [siteSettings, setSiteSettings] = useState<SiteSettings | null>(null);
@@ -11,6 +11,23 @@ export const useSiteSettings = () => {
     try {
       setLoading(true);
       setError(null);
+
+      // Check if using placeholder Supabase URL
+      const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+      if (supabaseUrl && supabaseUrl.includes('placeholder')) {
+        // Use local sample settings instead of Supabase
+        const sampleSettings: SiteSettings = {
+          site_name: 'PILAK',
+          site_logo: '/logo.jpg',
+          site_description: 'Handcrafted 925 Silver Jewelry',
+          currency: 'PHP',
+          currency_code: 'PHP'
+        };
+        setSiteSettings(sampleSettings);
+        setError(null);
+        setLoading(false);
+        return;
+      }
 
       const { data, error } = await supabase
         .from('site_settings')

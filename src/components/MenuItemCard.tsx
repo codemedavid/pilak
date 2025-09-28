@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus, Minus, X, ShoppingCart } from 'lucide-react';
+import { Plus, Minus, X, ShoppingCart, Heart, Star } from 'lucide-react';
 import { MenuItem, Variation, AddOn } from '../types';
 
 interface MenuItemCardProps {
@@ -93,14 +93,14 @@ const MenuItemCard: React.FC<MenuItemCardProps> = ({
 
   return (
     <>
-      <div className={`bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden group animate-scale-in border border-gray-100 ${!item.available ? 'opacity-60' : ''}`}>
+      <div className={`card-jewelry hover-lift overflow-hidden group ${!item.available ? 'opacity-60' : ''}`}>
         {/* Image Container with Badges */}
-        <div className="relative h-48 bg-gradient-to-br from-gray-50 to-gray-100">
+        <div className="relative aspect-square bg-gradient-to-br from-jewelry-background to-jewelry-border/50">
           {item.image ? (
             <img
               src={item.image}
               alt={item.name}
-              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
               loading="lazy"
               decoding="async"
               onError={(e) => {
@@ -110,123 +110,150 @@ const MenuItemCard: React.FC<MenuItemCardProps> = ({
             />
           ) : null}
           <div className={`absolute inset-0 flex items-center justify-center ${item.image ? 'hidden' : ''}`}>
-            <div className="text-6xl opacity-20 text-gray-400">☕</div>
+            <div className="text-7xl opacity-20 clover-animate">🍀</div>
           </div>
           
           {/* Badges */}
-          <div className="absolute top-3 left-3 flex flex-col gap-2">
+          <div className="absolute top-4 left-4 flex flex-col gap-2">
             {item.isOnDiscount && item.discountPrice && (
-              <div className="bg-gradient-to-r from-red-500 to-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg animate-pulse">
+              <span className="bg-jewelry-accent-red text-white px-3 py-1.5 rounded-full text-xs font-bold tracking-wide shadow-lg">
                 SALE
-              </div>
+              </span>
             )}
             {item.popular && (
-              <div className="bg-gradient-to-r from-yellow-500 to-orange-500 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
-                ⭐ POPULAR
-              </div>
+              <span className="bg-jewelry-accent-gold text-jewelry-primary-dark px-3 py-1.5 rounded-full text-xs font-bold tracking-wide shadow-lg flex items-center space-x-1">
+                <Star className="w-3 h-3 fill-current" />
+                <span>FEATURED</span>
+              </span>
             )}
           </div>
           
           {!item.available && (
-            <div className="absolute top-3 right-3 bg-red-500 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
-              UNAVAILABLE
+            <div className="absolute top-4 right-4 badge-sale">
+              Unavailable
             </div>
           )}
+
+          <button className="absolute top-4 right-4 p-2.5 bg-white/90 backdrop-blur-sm rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-jewelry-accent-pink/20 shadow-lg">
+            <Heart className="h-4 w-4 text-jewelry-text-light hover:text-jewelry-accent-pink transition-colors duration-300" />
+          </button>
           
           {/* Discount Percentage Badge */}
           {item.isOnDiscount && item.discountPrice && (
-            <div className="absolute bottom-3 right-3 bg-white/90 backdrop-blur-sm text-red-600 text-xs font-bold px-2 py-1 rounded-full shadow-lg">
+            <div className="absolute bottom-3 right-3 bg-jewelry-secondary/90 backdrop-blur-sm text-jewelry-accent-red text-xs font-bold px-2 py-1 rounded-full shadow-lg">
               {Math.round(((item.basePrice - item.discountPrice) / item.basePrice) * 100)}% OFF
+            </div>
+          )}
+          
+          {/* Stock Indicator */}
+          {item.stock !== undefined && item.stock <= 5 && (
+            <div className="absolute bottom-4 left-4 bg-jewelry-primary text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
+              Only {item.stock} left!
             </div>
           )}
         </div>
         
         {/* Content */}
-        <div className="p-5">
-          <div className="flex items-start justify-between mb-3">
-            <h4 className="text-lg font-semibold text-gray-900 leading-tight flex-1 pr-2">{item.name}</h4>
+        <div className="p-6">
+          <div className="mb-5">
+            <h4 className="text-xl font-playfair font-semibold text-jewelry-primary mb-3 group-hover:text-jewelry-primary-dark transition-colors duration-300 leading-tight">
+              {item.name}
+            </h4>
+            <p className={`text-sm leading-relaxed font-inter mb-4 ${!item.available ? 'text-jewelry-text/40' : 'text-jewelry-text-light'}`}>
+              {!item.available ? 'Currently Unavailable' : item.description}
+            </p>
             {item.variations && item.variations.length > 0 && (
-              <div className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-full whitespace-nowrap">
-                {item.variations.length} sizes
+              <div className="mb-3">
+                <span className="text-xs text-jewelry-primary bg-jewelry-accent-gold/20 border border-jewelry-accent-gold/30 px-3 py-1.5 rounded-full font-medium">
+                  {item.variations.length} variants available
+                </span>
               </div>
             )}
           </div>
           
-          <p className={`text-sm mb-4 leading-relaxed ${!item.available ? 'text-gray-400' : 'text-gray-600'}`}>
-            {!item.available ? 'Currently Unavailable' : item.description}
-          </p>
+          {/* Materials */}
+          {item.materials && item.materials.length > 0 && (
+            <div className="mb-5">
+              <div className="flex items-center space-x-2">
+                <div className="w-2 h-2 bg-jewelry-accent-gold rounded-full"></div>
+                <span className="text-sm text-jewelry-text-light font-inter">{item.materials.slice(0, 2).join(' • ')}</span>
+              </div>
+            </div>
+          )}
           
           {/* Pricing Section */}
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex-1">
-              {item.isOnDiscount && item.discountPrice ? (
-                <div className="space-y-1">
-                  <div className="flex items-center space-x-2">
-                    <span className="text-2xl font-bold text-red-600">
-                      ₱{item.discountPrice.toFixed(2)}
+          <div className="mb-6">
+            <div className="flex items-center justify-between">
+              <div className="flex flex-col">
+                {item.isOnDiscount && item.discountPrice ? (
+                  <>
+                    <span className="text-2xl font-bold text-jewelry-primary font-playfair">
+                      ₱{item.discountPrice.toLocaleString()}
                     </span>
-                    <span className="text-sm text-gray-500 line-through">
-                      ₱{item.basePrice.toFixed(2)}
-                    </span>
-                  </div>
-                  <div className="text-xs text-gray-500">
-                    Save ₱{(item.basePrice - item.discountPrice).toFixed(2)}
-                  </div>
-                </div>
-              ) : (
-                <div className="text-2xl font-bold text-gray-900">
-                  ₱{item.basePrice.toFixed(2)}
-                </div>
-              )}
+                    <div className="flex items-center space-x-2 mt-1">
+                      <span className="text-sm text-jewelry-text-muted line-through">
+                        ₱{item.basePrice.toLocaleString()}
+                      </span>
+                      <span className="text-xs text-jewelry-accent-red font-semibold bg-jewelry-accent-red/10 px-2 py-1 rounded-full">
+                        Save ₱{(item.basePrice - item.discountPrice).toLocaleString()}
+                      </span>
+                    </div>
+                  </>
+                ) : (
+                  <span className="text-2xl font-bold text-jewelry-primary font-playfair">
+                    ₱{item.basePrice.toLocaleString()}
+                  </span>
+                )}
               
-              {item.variations && item.variations.length > 0 && (
-                <div className="text-xs text-gray-500 mt-1">
-                  Starting price
-                </div>
-              )}
+                {item.variations && item.variations.length > 0 && (
+                  <div className="text-xs text-jewelry-text-muted mt-1">
+                    Starting price
+                  </div>
+                )}
+              </div>
             </div>
             
             {/* Action Buttons */}
-            <div className="flex-shrink-0">
-              {!item.available ? (
-                <button
-                  disabled
-                  className="bg-gray-200 text-gray-500 px-4 py-2.5 rounded-xl cursor-not-allowed font-medium text-sm"
-                >
-                  Unavailable
-                </button>
-              ) : quantity === 0 ? (
-                <button
-                  onClick={handleAddToCart}
-                  className="bg-gradient-to-r from-red-500 to-red-600 text-white px-6 py-2.5 rounded-xl hover:from-red-600 hover:to-red-700 transition-all duration-200 transform hover:scale-105 font-medium text-sm shadow-lg hover:shadow-xl"
-                >
-                  {item.variations?.length || item.addOns?.length ? 'Customize' : 'Add to Cart'}
-                </button>
-              ) : (
-                <div className="flex items-center space-x-2 bg-gradient-to-r from-yellow-100 to-orange-100 rounded-xl p-1 border border-yellow-200">
+            <div className="mt-6">
+              {quantity > 0 ? (
+                <div className="flex items-center justify-between bg-jewelry-surface rounded-2xl p-3 border-2 border-jewelry-primary/10 shadow-sm">
                   <button
                     onClick={handleDecrement}
-                    className="p-2 hover:bg-yellow-200 rounded-lg transition-colors duration-200 hover:scale-110"
+                    className="w-10 h-10 bg-jewelry-primary text-white rounded-xl flex items-center justify-center hover:bg-jewelry-primary-dark transition-all duration-300 hover:scale-110 shadow-md"
                   >
-                    <Minus className="h-4 w-4 text-gray-700" />
+                    <Minus className="h-4 w-4" />
                   </button>
-                  <span className="font-bold text-gray-900 min-w-[28px] text-center text-sm">{quantity}</span>
+                  <div className="flex flex-col items-center">
+                    <span className="font-bold text-jewelry-primary text-lg">{quantity}</span>
+                    <span className="text-xs text-jewelry-text-light">in cart</span>
+                  </div>
                   <button
                     onClick={handleIncrement}
-                    className="p-2 hover:bg-yellow-200 rounded-lg transition-colors duration-200 hover:scale-110"
+                    className="w-10 h-10 bg-jewelry-primary text-white rounded-xl flex items-center justify-center hover:bg-jewelry-primary-dark transition-all duration-300 hover:scale-110 shadow-md"
                   >
-                    <Plus className="h-4 w-4 text-gray-700" />
+                    <Plus className="h-4 w-4" />
                   </button>
                 </div>
+              ) : (
+                <button
+                  onClick={handleAddToCart}
+                  className="w-full bg-jewelry-gradient text-white py-4 px-6 rounded-2xl font-semibold font-inter text-sm tracking-wide hover:shadow-xl transition-all duration-300 hover:scale-[1.02] transform group relative overflow-hidden"
+                >
+                  <span className="relative z-10 flex items-center justify-center space-x-2">
+                    <ShoppingCart className="h-4 w-4" />
+                    <span>{item.variations?.length || item.addOns?.length ? 'Customize & Add' : 'Add to Cart'}</span>
+                  </span>
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
+                </button>
               )}
             </div>
           </div>
 
           {/* Add-ons indicator */}
           {item.addOns && item.addOns.length > 0 && (
-            <div className="flex items-center space-x-1 text-xs text-gray-500 bg-gray-50 px-2 py-1 rounded-lg">
+            <div className="flex items-center space-x-1 text-xs text-jewelry-text/60 bg-jewelry-background px-2 py-1 rounded-lg">
               <span>+</span>
-              <span>{item.addOns.length} add-on{item.addOns.length > 1 ? 's' : ''} available</span>
+              <span>{item.addOns.length} customization{item.addOns.length > 1 ? 's' : ''} available</span>
             </div>
           )}
         </div>

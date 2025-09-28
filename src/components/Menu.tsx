@@ -1,5 +1,5 @@
 import React from 'react';
-import { MenuItem, CartItem } from '../types';
+import { MenuItem, CartItem, Variation, AddOn } from '../types';
 import { useCategories } from '../hooks/useCategories';
 import MenuItemCard from './MenuItemCard';
 import MobileNav from './MobileNav';
@@ -16,7 +16,7 @@ const preloadImages = (items: MenuItem[]) => {
 
 interface MenuProps {
   menuItems: MenuItem[];
-  addToCart: (item: MenuItem, quantity?: number, variation?: any, addOns?: any[]) => void;
+  addToCart: (item: MenuItem, quantity?: number, variation?: Variation, addOns?: AddOn[]) => void;
   cartItems: CartItem[];
   updateQuantity: (id: string, quantity: number) => void;
 }
@@ -82,7 +82,7 @@ const Menu: React.FC<MenuProps> = ({ menuItems, addToCart, cartItems, updateQuan
 
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [categories]);
 
 
   return (
@@ -91,13 +91,31 @@ const Menu: React.FC<MenuProps> = ({ menuItems, addToCart, cartItems, updateQuan
         activeCategory={activeCategory}
         onCategoryClick={handleCategoryClick}
       />
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div className="text-center mb-12">
-        <h2 className="text-4xl font-noto font-semibold text-black mb-4">Our Menu</h2>
-        <p className="text-gray-600 max-w-2xl mx-auto">
-          Discover our selection of authentic dim sum, flavorful noodles, and traditional Asian dishes, 
-          all prepared with fresh ingredients and authentic techniques.
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16">
+      <div className="text-center mb-12 sm:mb-16 lg:mb-20">
+        <div className="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 bg-jewelry-gradient rounded-full mb-4 sm:mb-6 shadow-lg">
+          <span className="text-3xl sm:text-4xl clover-animate">🍀</span>
+        </div>
+        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-playfair font-semibold text-jewelry-primary mb-4 sm:mb-6 fade-in-up">
+          Our Collection
+        </h2>
+        <p className="text-jewelry-text-light max-w-2xl sm:max-w-3xl mx-auto font-inter text-base sm:text-lg leading-relaxed fade-in-up px-4">
+          Where silver meets elegance - ⁦Pilak.ph⁩✨Timeless 925 silver jewelry. Same day delivery.💚✨
         </p>
+        <div className="flex flex-col sm:flex-row items-center justify-center space-y-2 sm:space-y-0 sm:space-x-6 lg:space-x-8 mt-6 sm:mt-8 text-jewelry-text-light px-4">
+          <div className="flex items-center space-x-2">
+            <div className="w-2 h-2 bg-jewelry-primary rounded-full"></div>
+            <span className="text-xs sm:text-sm font-inter">925 Silver</span>
+          </div>
+          <div className="flex items-center space-x-2">
+            <div className="w-2 h-2 bg-jewelry-accent-gold rounded-full"></div>
+            <span className="text-xs sm:text-sm font-inter">Handcrafted</span>
+          </div>
+          <div className="flex items-center space-x-2">
+            <div className="w-2 h-2 bg-jewelry-accent-pink rounded-full"></div>
+            <span className="text-xs sm:text-sm font-inter">Unique Designs</span>
+          </div>
+        </div>
       </div>
 
       {categories.map((category) => {
@@ -106,13 +124,20 @@ const Menu: React.FC<MenuProps> = ({ menuItems, addToCart, cartItems, updateQuan
         if (categoryItems.length === 0) return null;
         
         return (
-          <section key={category.id} id={category.id} className="mb-16">
-            <div className="flex items-center mb-8">
-              <span className="text-3xl mr-3">{category.icon}</span>
-              <h3 className="text-3xl font-noto font-medium text-black">{category.name}</h3>
+          <section key={category.id} id={category.id} className="mb-12 sm:mb-16 lg:mb-20">
+            <div className="flex items-center mb-8 sm:mb-10 lg:mb-12 px-4">
+              <div className="flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 bg-jewelry-gradient rounded-xl sm:rounded-2xl mr-3 sm:mr-4 shadow-md">
+                <span className="text-xl sm:text-2xl">{category.icon}</span>
+              </div>
+              <div>
+                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-playfair font-semibold text-jewelry-primary mb-1 sm:mb-2">{category.name}</h3>
+                {category.description && (
+                  <p className="text-jewelry-text-light font-inter text-sm sm:text-base">{category.description}</p>
+                )}
+              </div>
             </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6 lg:gap-8 px-4">
               {categoryItems.map((item) => {
                 const cartItem = cartItems.find(cartItem => cartItem.id === item.id);
                 return (

@@ -1,15 +1,260 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Ramen Yard Custom Styles */
-/* Minimal helpers for ramen palette when needed outside tailwind tokens */
-.bg-ramen-cream { background-color: #FFF3E0; }
-.bg-ramen-beige { background-color: #F7E7CE; }
-.text-ramen-red { color: #D7263D; }
-.text-ramen-dark { color: #0B0A0A; }
-.border-ramen-sesame { border-color: #D1C7B7; }
-.ring-ramen-gold { --tw-ring-color: #E0A106; }
+/* Clover Jewelry Store - Modern Minimalist Design */
+:root {
+  --jewelry-primary: #0F4C3A;
+  --jewelry-primary-light: #4CAF50;
+  --jewelry-primary-dark: #0A3428;
+  --jewelry-secondary: #FFFFFF;
+  --jewelry-accent-gold: #D4AF37;
+  --jewelry-accent-gold-light: #F4E4A6;
+  --jewelry-accent-pink: #E8B4B8;
+  --jewelry-accent-red: #C5282F;
+  --jewelry-accent-black: #1A1A1A;
+  --jewelry-accent-silver: #E5E7EB;
+  --jewelry-background: #FAFBFC;
+  --jewelry-surface: #FFFFFF;
+  --jewelry-text: #1F2937;
+  --jewelry-text-light: #6B7280;
+  --jewelry-text-muted: #9CA3AF;
+  --jewelry-border: #F3F4F6;
+  --jewelry-border-light: #E5E7EB;
+  --jewelry-shadow: rgba(15, 76, 58, 0.08);
+  --jewelry-shadow-hover: rgba(15, 76, 58, 0.12);
+  --jewelry-gradient: linear-gradient(135deg, #0F4C3A 0%, #4CAF50 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--jewelry-background);
+  color: var(--jewelry-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography */
+.font-playfair {
+  font-family: 'Playfair Display', serif;
+}
+
+.font-inter {
+  font-family: 'Inter', sans-serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--jewelry-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--jewelry-primary-light);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--jewelry-primary);
+}
+
+/* Glass Morphism Effects */
+.glass {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.glass-green {
+  background: rgba(46, 125, 50, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(46, 125, 50, 0.2);
+}
+
+/* Gradient Backgrounds */
+.gradient-green {
+  background: linear-gradient(135deg, #2E7D32 0%, #4CAF50 100%);
+}
+
+.gradient-gold {
+  background: linear-gradient(135deg, #F9A825 0%, #FFD54F 100%);
+}
+
+.gradient-minimal {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAFAFA 100%);
+}
+
+/* Shadows */
+.shadow-jewelry {
+  box-shadow: 0 4px 20px var(--jewelry-shadow);
+}
+
+.shadow-jewelry-lg {
+  box-shadow: 0 10px 40px rgba(46, 125, 50, 0.15);
+}
+
+/* Hover Effects */
+.hover-lift {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px var(--jewelry-shadow);
+}
+
+/* Button Styles - Modern */
+.btn-primary {
+  background: var(--jewelry-gradient);
+  color: white;
+  border: none;
+  padding: 16px 32px;
+  border-radius: 16px;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 16px rgba(15, 76, 58, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn-primary:hover::before {
+  left: 100%;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(15, 76, 58, 0.3);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--jewelry-primary);
+  border: 2px solid var(--jewelry-primary);
+  padding: 14px 30px;
+  border-radius: 16px;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-secondary:hover {
+  background: var(--jewelry-primary);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(15, 76, 58, 0.2);
+}
+
+/* Card Styles - Modern Minimalist */
+.card-jewelry {
+  background: var(--jewelry-surface);
+  border-radius: 24px;
+  box-shadow: 0 1px 3px var(--jewelry-shadow);
+  border: 1px solid var(--jewelry-border);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-jewelry::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(15, 76, 58, 0.02) 0%, rgba(45, 122, 95, 0.02) 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 1;
+}
+
+.card-jewelry > * {
+  position: relative;
+  z-index: 2;
+}
+
+.card-jewelry:hover {
+  box-shadow: 0 20px 40px var(--jewelry-shadow-hover);
+  transform: translateY(-8px);
+  border-color: var(--jewelry-accent-gold-light);
+}
+
+.card-jewelry:hover::before {
+  opacity: 1;
+}
+
+/* Badge Styles - Modern */
+.badge-featured {
+  background: var(--jewelry-accent-gold);
+  color: var(--jewelry-primary-dark);
+  padding: 6px 16px;
+  border-radius: 16px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  box-shadow: 0 2px 8px rgba(212, 175, 55, 0.2);
+}
+
+.badge-sale {
+  background: var(--jewelry-accent-red);
+  color: white;
+  padding: 6px 16px;
+  border-radius: 16px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  box-shadow: 0 2px 8px rgba(197, 40, 47, 0.2);
+}
+
+/* Loading States */
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Image Optimization */
+img {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
 
 /* Hide scrollbar for mobile nav */
 .scrollbar-hide {
@@ -21,18 +266,185 @@
   display: none;
 }
 
-/* Image loading optimization */
-img {
-  image-rendering: -webkit-optimize-contrast;
-  image-rendering: crisp-edges;
+/* Clover Animation */
+@keyframes clover-spin {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.1); }
+  100% { transform: rotate(360deg) scale(1); }
 }
 
-/* Preload critical images */
-.preload-image {
-  content: '';
-  position: absolute;
-  left: -9999px;
-  top: -9999px;
-  width: 1px;
-  height: 1px;
+.clover-animate {
+  animation: clover-spin 3s ease-in-out infinite;
+}
+
+/* Fade In Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* Pulse Animation */
+@keyframes pulse-green {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.pulse-green {
+  animation: pulse-green 2s ease-in-out infinite;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .card-jewelry {
+    border-radius: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .card-jewelry {
+    border-radius: 12px;
+    border-width: 2px;
+  }
+  
+  .card-jewelry::before {
+    border-radius: 10px;
+  }
+  
+  .btn-primary, .btn-secondary {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+  
+  /* Typography adjustments */
+  h1 {
+    font-size: 1.5rem;
+  }
+  
+  h2 {
+    font-size: 1.25rem;
+  }
+  
+  /* Header adjustments */
+  .header-logo {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  
+  .header-title {
+    font-size: 1.25rem;
+  }
+  
+  .header-subtitle {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .card-jewelry {
+    border-radius: 10px;
+  }
+  
+  .card-jewelry::before {
+    border-radius: 8px;
+  }
+  
+  /* Button adjustments */
+  .btn-primary, .btn-secondary {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+  
+  /* Typography adjustments */
+  h1 {
+    font-size: 1.25rem;
+  }
+  
+  h2 {
+    font-size: 1.125rem;
+  }
+  
+  /* Spacing adjustments */
+  .container-padding {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  /* Header adjustments */
+  .header-logo {
+    width: 2rem;
+    height: 2rem;
+  }
+  
+  .header-title {
+    font-size: 1.125rem;
+  }
+  
+  .header-subtitle {
+    font-size: 0.625rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .card-jewelry {
+    border-radius: 8px;
+    border-width: 1px;
+  }
+  
+  .card-jewelry::before {
+    border-radius: 7px;
+  }
+  
+  /* Typography adjustments */
+  h1 {
+    font-size: 1.125rem;
+  }
+  
+  h2 {
+    font-size: 1rem;
+  }
+  
+  /* Header adjustments */
+  .header-logo {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  
+  .header-title {
+    font-size: 1rem;
+  }
+  
+  .header-subtitle {
+    font-size: 0.5rem;
+  }
+  
+  /* Button adjustments */
+  .btn-primary, .btn-secondary {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+}
+
+/* Dark mode support (optional) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --jewelry-background: #121212;
+    --jewelry-secondary: #1E1E1E;
+    --jewelry-text: #FFFFFF;
+    --jewelry-text-light: #B0B0B0;
+    --jewelry-border: #333333;
+  }
 }

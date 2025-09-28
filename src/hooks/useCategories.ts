@@ -20,6 +20,23 @@ export const useCategories = () => {
     try {
       setLoading(true);
       
+      // Check if using placeholder Supabase URL
+      const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+      if (supabaseUrl && supabaseUrl.includes('placeholder')) {
+        // Use local sample categories instead of Supabase
+        const sampleCategories: Category[] = [
+          { id: 'clover-sets', name: 'Clover Sets', icon: '🍀', description: 'Complete jewelry sets', sort_order: 1, active: true, created_at: '', updated_at: '' },
+          { id: 'necklaces', name: 'Necklaces', icon: '📿', description: 'Elegant necklaces', sort_order: 2, active: true, created_at: '', updated_at: '' },
+          { id: 'bracelets', name: 'Bracelets', icon: '💍', description: 'Beautiful bracelets', sort_order: 3, active: true, created_at: '', updated_at: '' },
+          { id: 'rings', name: 'Rings', icon: '💎', description: 'Stylish rings', sort_order: 4, active: true, created_at: '', updated_at: '' },
+          { id: 'earrings', name: 'Earrings', icon: '✨', description: 'Charming earrings', sort_order: 5, active: true, created_at: '', updated_at: '' }
+        ];
+        setCategories(sampleCategories);
+        setError(null);
+        setLoading(false);
+        return;
+      }
+      
       const { data, error: fetchError } = await supabase
         .from('categories')
         .select('*')

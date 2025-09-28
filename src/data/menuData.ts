@@ -1,218 +1,227 @@
 import { MenuItem } from '../types';
 
 export const menuData: MenuItem[] = [
-  // Dim Sum
+  // Clover Sets
   {
-    id: 'har-gow',
-    name: 'Har Gow (Shrimp Dumplings)',
-    description: 'Delicate translucent dumplings filled with fresh shrimp and bamboo shoots',
-    basePrice: 180,
-    category: 'dim-sum',
+    id: 'clover-set-green',
+    name: 'Green Clover Set',
+    description: 'Beautiful clover-themed jewelry set featuring necklace and bracelet in elegant green tones',
+    basePrice: 2500,
+    category: 'clover-sets',
     popular: true,
-    image: 'https://images.pexels.com/photos/4518843/pexels-photo-4518843.jpeg?auto=compress&cs=tinysrgb&w=800'
+    featured: true,
+    available: true,
+    stock: 15,
+    materials: ['925 Silver', 'Green Enamel'],
+    image: null
   },
   {
-    id: 'siu-mai',
-    name: 'Siu Mai (Pork & Shrimp Dumplings)',
-    description: 'Traditional open-topped dumplings with pork, shrimp, and mushrooms',
-    basePrice: 160,
-    category: 'dim-sum',
+    id: 'clover-set-pink',
+    name: 'Pink Clover Set',
+    description: 'Delicate pink clover jewelry set perfect for special occasions',
+    basePrice: 2800,
+    category: 'clover-sets',
     popular: true,
-    image: 'https://images.pexels.com/photos/4518843/pexels-photo-4518843.jpeg?auto=compress&cs=tinysrgb&w=800'
+    available: true,
+    stock: 8,
+    materials: ['925 Silver', 'Pink Enamel'],
+    image: null
   },
   {
-    id: 'char-siu-bao',
-    name: 'Char Siu Bao (BBQ Pork Buns)',
-    description: 'Fluffy steamed buns filled with sweet and savory BBQ pork',
-    basePrice: 140,
-    category: 'dim-sum',
+    id: 'clover-set-white',
+    name: 'White Clover Set',
+    description: 'Classic white clover set with pearl accents for timeless elegance',
+    basePrice: 3200,
+    category: 'clover-sets',
+    available: true,
+    stock: 12,
+    materials: ['925 Silver', 'White Pearl'],
+    image: null
+  },
+  {
+    id: 'clover-set-gold',
+    name: 'Gold Clover Set',
+    description: 'Luxurious gold-tone clover set for a premium look',
+    basePrice: 3500,
+    category: 'clover-sets',
     popular: true,
-    image: 'https://images.pexels.com/photos/4518843/pexels-photo-4518843.jpeg?auto=compress&cs=tinysrgb&w=800'
+    available: true,
+    stock: 5,
+    materials: ['925 Silver', 'Gold Plating'],
+    image: null
   },
   {
-    id: 'xiao-long-bao',
-    name: 'Xiao Long Bao (Soup Dumplings)',
-    description: 'Delicate dumplings filled with pork and savory broth',
-    basePrice: 220,
-    category: 'dim-sum',
-    popular: true,
-    image: 'https://images.pexels.com/photos/4518843/pexels-photo-4518843.jpeg?auto=compress&cs=tinysrgb&w=800'
+    id: 'clover-set-red',
+    name: 'Red Clover Set',
+    description: 'Bold red clover set for making a statement',
+    basePrice: 2600,
+    category: 'clover-sets',
+    available: true,
+    stock: 10,
+    materials: ['925 Silver', 'Red Enamel'],
+    image: null
   },
   {
-    id: 'cheung-fun',
-    name: 'Cheung Fun (Rice Noodle Rolls)',
-    description: 'Silky rice noodle rolls with choice of shrimp, beef, or char siu',
-    basePrice: 180,
-    category: 'dim-sum',
-    variations: [
-      { id: 'shrimp', name: 'Shrimp', price: 0 },
-      { id: 'beef', name: 'Beef', price: 20 },
-      { id: 'char-siu', name: 'Char Siu', price: 15 }
-    ],
-    image: 'https://images.pexels.com/photos/4518843/pexels-photo-4518843.jpeg?auto=compress&cs=tinysrgb&w=800'
+    id: 'clover-set-black',
+    name: 'Black Clover Set',
+    description: 'Sophisticated black clover set for modern elegance',
+    basePrice: 2900,
+    category: 'clover-sets',
+    available: true,
+    stock: 7,
+    materials: ['925 Silver', 'Black Rhodium'],
+    image: null
   },
   {
-    id: 'turnip-cake',
-    name: 'Lo Bak Go (Turnip Cake)',
-    description: 'Pan-fried radish cake with Chinese sausage and dried shrimp',
-    basePrice: 120,
-    category: 'dim-sum',
-    image: 'https://images.pexels.com/photos/4518843/pexels-photo-4518843.jpeg?auto=compress&cs=tinysrgb&w=800'
+    id: 'clover-set-silver',
+    name: 'Silver Clover Set',
+    description: 'Pure silver clover set with natural shine',
+    basePrice: 2400,
+    category: 'clover-sets',
+    available: true,
+    stock: 20,
+    materials: ['925 Silver'],
+    image: null
   },
 
-  // Noodles
+  // Necklaces
   {
-    id: 'beef-chow-fun',
-    name: 'Beef Chow Fun',
-    description: 'Stir-fried wide rice noodles with tender beef and bean sprouts',
-    basePrice: 280,
-    category: 'noodles',
+    id: 'clover-necklace-green',
+    name: 'Green Clover Necklace',
+    description: 'Elegant green clover pendant necklace with adjustable chain',
+    basePrice: 1800,
+    category: 'necklaces',
     popular: true,
-    image: 'https://images.pexels.com/photos/4518843/pexels-photo-4518843.jpeg?auto=compress&cs=tinysrgb&w=800'
+    available: true,
+    stock: 25,
+    materials: ['925 Silver', 'Green Enamel'],
+    image: null
   },
   {
-    id: 'dan-dan-noodles',
-    name: 'Dan Dan Noodles',
-    description: 'Sichuan noodles with spicy sesame sauce and minced pork',
-    basePrice: 250,
-    category: 'noodles',
-    image: 'https://images.pexels.com/photos/4518843/pexels-photo-4518843.jpeg?auto=compress&cs=tinysrgb&w=800'
+    id: 'clover-necklace-pink',
+    name: 'Pink Clover Necklace',
+    description: 'Delicate pink clover necklace perfect for everyday wear',
+    basePrice: 1900,
+    category: 'necklaces',
+    available: true,
+    stock: 18,
+    materials: ['925 Silver', 'Pink Enamel'],
+    image: null
   },
   {
-    id: 'wonton-noodle-soup',
-    name: 'Wonton Noodle Soup',
-    description: 'Fresh egg noodles in clear broth with pork and shrimp wontons',
-    basePrice: 220,
-    category: 'noodles',
+    id: 'clover-necklace-gold',
+    name: 'Gold Clover Necklace',
+    description: 'Luxurious gold-tone clover necklace for special occasions',
+    basePrice: 2200,
+    category: 'necklaces',
     popular: true,
-    image: 'https://images.pexels.com/photos/4518843/pexels-photo-4518843.jpeg?auto=compress&cs=tinysrgb&w=800'
-  },
-  {
-    id: 'pad-thai',
-    name: 'Pad Thai',
-    description: 'Thai stir-fried rice noodles with shrimp, tofu, and peanuts',
-    basePrice: 260,
-    category: 'noodles',
-    image: 'https://images.pexels.com/photos/4518843/pexels-photo-4518843.jpeg?auto=compress&cs=tinysrgb&w=800'
-  },
-  {
-    id: 'lo-mein',
-    name: 'Chicken Lo Mein',
-    description: 'Soft egg noodles tossed with chicken and vegetables',
-    basePrice: 240,
-    category: 'noodles',
-    image: 'https://images.pexels.com/photos/4518843/pexels-photo-4518843.jpeg?auto=compress&cs=tinysrgb&w=800'
+    available: true,
+    stock: 12,
+    materials: ['925 Silver', 'Gold Plating'],
+    image: null
   },
 
-  // Rice Dishes
+  // Bracelets
   {
-    id: 'yang-chow-fried-rice',
-    name: 'Yang Chow Fried Rice',
-    description: 'Classic fried rice with shrimp, char siu, and eggs',
-    basePrice: 280,
-    category: 'rice-dishes',
+    id: 'clover-bracelet-green',
+    name: 'Green Clover Bracelet',
+    description: 'Charming green clover bracelet with adjustable sizing',
+    basePrice: 1500,
+    category: 'bracelets',
+    available: true,
+    stock: 30,
+    materials: ['925 Silver', 'Green Enamel'],
+    image: null
+  },
+  {
+    id: 'clover-bracelet-pink',
+    name: 'Pink Clover Bracelet',
+    description: 'Sweet pink clover bracelet for delicate wrists',
+    basePrice: 1600,
+    category: 'bracelets',
     popular: true,
-    image: 'https://images.pexels.com/photos/4518843/pexels-photo-4518843.jpeg?auto=compress&cs=tinysrgb&w=800'
+    available: true,
+    stock: 22,
+    materials: ['925 Silver', 'Pink Enamel'],
+    image: null
   },
   {
-    id: 'beef-broccoli-rice',
-    name: 'Beef and Broccoli Rice',
-    description: 'Tender beef with fresh broccoli in savory sauce over steamed rice',
-    basePrice: 320,
-    category: 'rice-dishes',
-    image: 'https://images.pexels.com/photos/4518843/pexels-photo-4518843.jpeg?auto=compress&cs=tinysrgb&w=800'
-  },
-  {
-    id: 'sweet-sour-pork-rice',
-    name: 'Sweet and Sour Pork Rice',
-    description: 'Crispy pork with pineapple and bell peppers in tangy sauce',
-    basePrice: 300,
-    category: 'rice-dishes',
-    image: 'https://images.pexels.com/photos/4518843/pexels-photo-4518843.jpeg?auto=compress&cs=tinysrgb&w=800'
-  },
-  {
-    id: 'mapo-tofu-rice',
-    name: 'Mapo Tofu Rice',
-    description: 'Silky tofu in spicy Sichuan sauce with ground pork over rice',
-    basePrice: 260,
-    category: 'rice-dishes',
-    image: 'https://images.pexels.com/photos/4518843/pexels-photo-4518843.jpeg?auto=compress&cs=tinysrgb&w=800'
-  },
-  {
-    id: 'kung-pao-chicken-rice',
-    name: 'Kung Pao Chicken Rice',
-    description: 'Diced chicken with peanuts and chili peppers in savory sauce',
-    basePrice: 290,
-    category: 'rice-dishes',
-    image: 'https://images.pexels.com/photos/4518843/pexels-photo-4518843.jpeg?auto=compress&cs=tinysrgb&w=800'
+    id: 'clover-bracelet-silver',
+    name: 'Silver Clover Bracelet',
+    description: 'Classic silver clover bracelet with natural shine',
+    basePrice: 1400,
+    category: 'bracelets',
+    available: true,
+    stock: 35,
+    materials: ['925 Silver'],
+    image: null
   },
 
-  // Beverages
+  // Rings
   {
-    id: 'jasmine-tea',
-    name: 'Jasmine Tea',
-    description: 'Fragrant jasmine tea served hot in traditional pot',
-    basePrice: 80,
-    category: 'beverages',
+    id: 'clover-ring-green',
+    name: 'Green Clover Ring',
+    description: 'Beautiful green clover ring with adjustable sizing',
+    basePrice: 1200,
+    category: 'rings',
+    available: true,
+    stock: 40,
+    materials: ['925 Silver', 'Green Enamel'],
+    image: null
+  },
+  {
+    id: 'clover-ring-pink',
+    name: 'Pink Clover Ring',
+    description: 'Delicate pink clover ring for everyday elegance',
+    basePrice: 1300,
+    category: 'rings',
+    available: true,
+    stock: 28,
+    materials: ['925 Silver', 'Pink Enamel'],
+    image: null
+  },
+
+  // Earrings
+  {
+    id: 'clover-earrings-green',
+    name: 'Green Clover Earrings',
+    description: 'Elegant green clover stud earrings with butterfly backs',
+    basePrice: 900,
+    category: 'earrings',
+    available: true,
+    stock: 50,
+    materials: ['925 Silver', 'Green Enamel'],
+    image: null
+  },
+  {
+    id: 'clover-earrings-pink',
+    name: 'Pink Clover Earrings',
+    description: 'Sweet pink clover earrings for a feminine touch',
+    basePrice: 950,
+    category: 'earrings',
     popular: true,
-    image: 'https://images.pexels.com/photos/4518843/pexels-photo-4518843.jpeg?auto=compress&cs=tinysrgb&w=800'
-  },
-  {
-    id: 'oolong-tea',
-    name: 'Oolong Tea',
-    description: 'Premium oolong tea with complex floral notes',
-    basePrice: 100,
-    category: 'beverages',
-    image: 'https://images.pexels.com/photos/4518843/pexels-photo-4518843.jpeg?auto=compress&cs=tinysrgb&w=800'
-  },
-  {
-    id: 'chrysanthemum-tea',
-    name: 'Chrysanthemum Tea',
-    description: 'Cooling herbal tea with dried chrysanthemum flowers',
-    basePrice: 90,
-    category: 'beverages',
-    image: 'https://images.pexels.com/photos/4518843/pexels-photo-4518843.jpeg?auto=compress&cs=tinysrgb&w=800'
-  },
-  {
-    id: 'lychee-juice',
-    name: 'Fresh Lychee Juice',
-    description: 'Sweet and refreshing lychee juice served chilled',
-    basePrice: 120,
-    category: 'beverages',
-    image: 'https://images.pexels.com/photos/4518843/pexels-photo-4518843.jpeg?auto=compress&cs=tinysrgb&w=800'
-  },
-  {
-    id: 'winter-melon-tea',
-    name: 'Winter Melon Tea',
-    description: 'Traditional Chinese tea with subtle sweet flavor',
-    basePrice: 85,
-    category: 'beverages',
-    image: 'https://images.pexels.com/photos/4518843/pexels-photo-4518843.jpeg?auto=compress&cs=tinysrgb&w=800'
-  },
-  {
-    id: 'hot-soy-milk',
-    name: 'Hot Soy Milk',
-    description: 'Fresh soy milk served hot with optional sugar',
-    basePrice: 70,
-    category: 'beverages',
-    variations: [
-      { id: 'plain', name: 'Plain', price: 0 },
-      { id: 'sweet', name: 'Sweetened', price: 10 }
-    ],
-    image: 'https://images.pexels.com/photos/4518843/pexels-photo-4518843.jpeg?auto=compress&cs=tinysrgb&w=800'
-  },
+    available: true,
+    stock: 42,
+    materials: ['925 Silver', 'Pink Enamel'],
+    image: null
+  }
 ];
 
-export const categories = [
-  { id: 'dim-sum', name: 'Dim Sum', icon: '🥟' },
-  { id: 'noodles', name: 'Noodles', icon: '🍜' },
-  { id: 'rice-dishes', name: 'Rice Dishes', icon: '🍚' },
-  { id: 'beverages', name: 'Beverages', icon: '🍵' }
-];
-
+// Add-on categories for admin dashboard
 export const addOnCategories = [
-  { id: 'spice', name: 'Spice Level' },
-  { id: 'protein', name: 'Extra Protein' },
-  { id: 'sauce', name: 'Sauces' },
-  { id: 'extras', name: 'Extras' }
+  {
+    id: 'jewelry-care',
+    name: 'Jewelry Care',
+    description: 'Care and maintenance options for jewelry'
+  },
+  {
+    id: 'packaging',
+    name: 'Packaging',
+    description: 'Gift packaging and presentation options'
+  },
+  {
+    id: 'engraving',
+    name: 'Engraving',
+    description: 'Personalization and engraving services'
+  }
 ];

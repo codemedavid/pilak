@@ -2,21 +2,24 @@ import React from 'react';
 
 const Hero: React.FC = () => {
   return (
-    <section className="relative bg-gradient-to-br from-ramen-cream to-white py-20 px-4">
+    <section className="relative bg-jewelry-primary-light/20 py-20 px-4">
       <div className="max-w-4xl mx-auto text-center">
-        <h1 className="text-5xl md:text-6xl font-noto-kr font-semibold text-ramen-dark mb-6 animate-fade-in">
-          Bold Korean Flavors, Slurpy Ramen Bowls
-          <span className="block text-ramen-red mt-2">Ramen Yard</span>
+        <div className="inline-flex items-center justify-center w-20 h-20 bg-jewelry-gradient rounded-full mb-8 shadow-lg">
+          <span className="text-4xl clover-animate">🍀</span>
+        </div>
+        <h1 className="text-4xl md:text-5xl lg:text-6xl font-playfair font-bold text-jewelry-primary mb-6 animate-fade-in">
+          PILAK
+          <span className="block text-jewelry-accent-gold mt-2 font-light">925 Silver Jewelry</span>
         </h1>
-        <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto animate-slide-up">
-          Handcrafted broths, springy noodles, Korean street-food favorites.
+        <p className="text-lg md:text-xl text-jewelry-text-light mb-8 max-w-2xl mx-auto animate-slide-up font-inter">
+          Where silver meets elegance - ⁦Pilak.ph⁩✨Timeless 925 silver jewelry. Same day delivery.💚✨
         </p>
         <div className="flex justify-center">
           <a 
-            href="#ramen"
-            className="bg-ramen-red text-white px-8 py-3 rounded-full hover:bg-ramen-kimchi transition-all duration-300 transform hover:scale-105 font-medium"
+            href="#collection"
+            className="bg-jewelry-gradient text-white px-8 py-4 rounded-2xl hover:shadow-lg transition-all duration-300 transform hover:scale-105 font-medium text-lg font-inter"
           >
-            Explore Menu
+            Explore Collection
           </a>
         </div>
       </div>

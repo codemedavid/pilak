@@ -17,6 +17,7 @@ export type Database = {
           id: string;
           name: string;
           icon: string;
+          description: string | null;
           sort_order: number;
           active: boolean;
           created_at: string;
@@ -26,6 +27,7 @@ export type Database = {
           id: string;
           name: string;
           icon: string;
+          description?: string | null;
           sort_order?: number;
           active?: boolean;
           created_at?: string;
@@ -35,42 +37,55 @@ export type Database = {
           id?: string;
           name?: string;
           icon?: string;
+          description?: string | null;
           sort_order?: number;
           active?: boolean;
           created_at?: string;
           updated_at?: string;
         };
       };
-      menu_items: {
+      jewelry_products: {
         Row: {
           id: string;
           name: string;
           description: string;
           base_price: number;
           category: string;
-          popular: boolean;
+          featured: boolean;
           available: boolean;
           image_url: string | null;
+          images: string[] | null;
+          materials: string[] | null;
+          dimensions: Record<string, unknown> | null;
+          weight: string | null;
           discount_price: number | null;
           discount_start_date: string | null;
           discount_end_date: string | null;
           discount_active: boolean;
+          stock: number;
+          sku: string | null;
           created_at: string;
           updated_at: string;
         };
         Insert: {
-          id?: string;
+          id: string;
           name: string;
           description: string;
           base_price: number;
           category: string;
-          popular?: boolean;
+          featured?: boolean;
           available?: boolean;
           image_url?: string | null;
+          images?: string[] | null;
+          materials?: string[] | null;
+          dimensions?: Record<string, unknown> | null;
+          weight?: string | null;
           discount_price?: number | null;
           discount_start_date?: string | null;
           discount_end_date?: string | null;
           discount_active?: boolean;
+          stock?: number;
+          sku?: string | null;
           created_at?: string;
           updated_at?: string;
         };
@@ -80,63 +95,81 @@ export type Database = {
           description?: string;
           base_price?: number;
           category?: string;
-          popular?: boolean;
+          featured?: boolean;
           available?: boolean;
           image_url?: string | null;
+          images?: string[] | null;
+          materials?: string[] | null;
+          dimensions?: Record<string, unknown> | null;
+          weight?: string | null;
           discount_price?: number | null;
           discount_start_date?: string | null;
           discount_end_date?: string | null;
           discount_active?: boolean;
+          stock?: number;
+          sku?: string | null;
           created_at?: string;
           updated_at?: string;
         };
       };
-      variations: {
+      jewelry_variants: {
         Row: {
           id: string;
-          menu_item_id: string;
+          product_id: string;
           name: string;
+          color: string;
           price: number;
+          image_url: string | null;
+          stock: number;
+          available: boolean;
           created_at: string;
         };
         Insert: {
-          id?: string;
-          menu_item_id: string;
+          id: string;
+          product_id: string;
           name: string;
+          color: string;
           price: number;
+          image_url?: string | null;
+          stock?: number;
+          available?: boolean;
           created_at?: string;
         };
         Update: {
           id?: string;
-          menu_item_id?: string;
+          product_id?: string;
           name?: string;
+          color?: string;
           price?: number;
+          image_url?: string | null;
+          stock?: number;
+          available?: boolean;
           created_at?: string;
         };
       };
-      add_ons: {
+      jewelry_specifications: {
         Row: {
           id: string;
-          menu_item_id: string;
+          product_id: string;
           name: string;
-          price: number;
-          category: string;
+          value: string;
+          type: string;
           created_at: string;
         };
         Insert: {
-          id?: string;
-          menu_item_id: string;
+          id: string;
+          product_id: string;
           name: string;
-          price: number;
-          category: string;
+          value: string;
+          type: string;
           created_at?: string;
         };
         Update: {
           id?: string;
-          menu_item_id?: string;
+          product_id?: string;
           name?: string;
-          price?: number;
-          category?: string;
+          value?: string;
+          type?: string;
           created_at?: string;
         };
       };
@@ -171,6 +204,120 @@ export type Database = {
           qr_code_url?: string;
           active?: boolean;
           sort_order?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
+      shipping_options: {
+        Row: {
+          id: string;
+          name: string;
+          description: string | null;
+          price: number;
+          estimated_days: string;
+          available: boolean;
+          sort_order: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id: string;
+          name: string;
+          description?: string | null;
+          price: number;
+          estimated_days: string;
+          available?: boolean;
+          sort_order?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          name?: string;
+          description?: string | null;
+          price?: number;
+          estimated_days?: string;
+          available?: boolean;
+          sort_order?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
+      users: {
+        Row: {
+          id: string;
+          email: string;
+          name: string;
+          phone: string | null;
+          address: Record<string, unknown> | null;
+          favorites: string[] | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          email: string;
+          name: string;
+          phone?: string | null;
+          address?: Record<string, unknown> | null;
+          favorites?: string[] | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          email?: string;
+          name?: string;
+          phone?: string | null;
+          address?: Record<string, unknown> | null;
+          favorites?: string[] | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
+      orders: {
+        Row: {
+          id: string;
+          user_id: string | null;
+          items: Record<string, unknown>;
+          total_price: number;
+          shipping_address: Record<string, unknown>;
+          payment_method_id: string | null;
+          shipping_option_id: string | null;
+          status: string;
+          tracking_number: string | null;
+          notes: string | null;
+          order_date: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id?: string | null;
+          items: Record<string, unknown>;
+          total_price: number;
+          shipping_address: Record<string, unknown>;
+          payment_method_id?: string | null;
+          shipping_option_id?: string | null;
+          status?: string;
+          tracking_number?: string | null;
+          notes?: string | null;
+          order_date?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string | null;
+          items?: Record<string, unknown>;
+          total_price?: number;
+          shipping_address?: Record<string, unknown>;
+          payment_method_id?: string | null;
+          shipping_option_id?: string | null;
+          status?: string;
+          tracking_number?: string | null;
+          notes?: string | null;
+          order_date?: string;
           created_at?: string;
           updated_at?: string;
         };

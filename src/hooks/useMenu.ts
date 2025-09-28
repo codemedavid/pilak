@@ -11,6 +11,17 @@ export const useMenu = () => {
     try {
       setLoading(true);
       
+      // Check if using placeholder Supabase URL
+      const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+      if (supabaseUrl && supabaseUrl.includes('placeholder')) {
+        // Use local sample data instead of Supabase
+        const { menuData } = await import('../data/menuData');
+        setMenuItems(menuData);
+        setError(null);
+        setLoading(false);
+        return;
+      }
+      
       // Fetch menu items with their variations and add-ons
       const { data: items, error: itemsError } = await supabase
         .from('menu_items')
