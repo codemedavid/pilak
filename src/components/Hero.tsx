@@ -4,7 +4,7 @@ const Hero: React.FC = () => {
   return (
     <section className="relative bg-jewelry-primary-light/20 py-20 px-4">
       <div className="max-w-4xl mx-auto text-center">
-        <div className="inline-flex items-center justify-center w-20 h-20 rounded-full mb-8 shadow-2xl overflow-hidden border-2 border-white bg-gradient-to-br from-jewelry-primary to-jewelry-primary-dark hover:scale-110 transition-all duration-300 hover:shadow-3xl">
+        <div className="inline-flex items-center justify-center w-20 h-20 rounded-full mb-8 overflow-hidden border-2 border-white hover:scale-110 transition-all duration-300 hero-logo-3d">
           <img src="/logo.jpg" alt="PILAK logo" className="w-full h-full object-cover" />
         </div>
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-playfair font-bold text-jewelry-primary mb-6 animate-fade-in">
@@ -15,12 +15,17 @@ const Hero: React.FC = () => {
           Where silver meets elegance - ⁦Pilak.ph⁩✨Timeless 925 silver jewelry. Same day delivery.💚✨
         </p>
         <div className="flex justify-center">
-          <a 
-            href="#collection"
+          <button 
+            onClick={() => {
+              const collectionElement = document.getElementById('collection');
+              if (collectionElement) {
+                collectionElement.scrollIntoView({ behavior: 'smooth' });
+              }
+            }}
             className="bg-jewelry-gradient text-white px-8 py-4 rounded-2xl hover:shadow-lg transition-all duration-300 transform hover:scale-105 font-medium text-lg font-inter"
           >
             Explore Collection
-          </a>
+          </button>
         </div>
       </div>
     </section>

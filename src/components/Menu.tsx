@@ -91,7 +91,7 @@ const Menu: React.FC<MenuProps> = ({ menuItems, addToCart, cartItems, updateQuan
         activeCategory={activeCategory}
         onCategoryClick={handleCategoryClick}
       />
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16">
+      <main id="collection" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16">
       <div className="text-center mb-12 sm:mb-16 lg:mb-20">
         <div className="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 bg-jewelry-gradient rounded-full mb-4 sm:mb-6 shadow-lg">
           <span className="text-3xl sm:text-4xl clover-animate">🍀</span>
