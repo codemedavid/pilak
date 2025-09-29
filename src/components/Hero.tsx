@@ -4,8 +4,8 @@ const Hero: React.FC = () => {
   return (
     <section className="relative bg-jewelry-primary-light/20 py-20 px-4">
       <div className="max-w-4xl mx-auto text-center">
-        <div className="inline-flex items-center justify-center w-20 h-20 bg-jewelry-gradient rounded-full mb-8 shadow-lg">
-          <span className="text-4xl clover-animate">🍀</span>
+        <div className="inline-flex items-center justify-center w-20 h-20 rounded-full mb-8 shadow-2xl overflow-hidden border-2 border-white bg-gradient-to-br from-jewelry-primary to-jewelry-primary-dark hover:scale-110 transition-all duration-300 hover:shadow-3xl">
+          <img src="/logo.jpg" alt="PILAK logo" className="w-full h-full object-cover" />
         </div>
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-playfair font-bold text-jewelry-primary mb-6 animate-fade-in">
           PILAK
